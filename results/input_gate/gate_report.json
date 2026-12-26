@@ -1,0 +1,252 @@
+{
+ "coco_excluded": 17,
+ "clinical": {
+  "threshold_on_logit": -0.5877869035970616,
+  "largest_component": 12,
+  "dropped_linked_to_test": 48,
+  "fit": {
+   "own": 749,
+   "pad": 299,
+   "scin": 303,
+   "wallpaper": 16,
+   "libphoto": 3,
+   "docs": 22,
+   "screens": 11,
+   "coco": 2530
+  },
+  "cal": {
+   "own": 372,
+   "pad": 136,
+   "scin": 134,
+   "wallpaper": 8,
+   "libphoto": 0,
+   "docs": 24,
+   "screens": 21,
+   "coco": 1199
+  },
+  "false_reject": {
+   "own_test_independent": {
+    "n": 3948,
+    "k": 17,
+    "pct": 0.43,
+    "ci95": [
+     0.27,
+     0.69
+    ]
+   },
+   "own_test_strict": {
+    "n": 3540,
+    "k": 13,
+    "pct": 0.37,
+    "ci95": [
+     0.21,
+     0.63
+    ]
+   },
+   "pad": {
+    "n": 165,
+    "k": 0,
+    "pct": 0.0,
+    "ci95": [
+     0,
+     2.28
+    ]
+   },
+   "scin": {
+    "n": 132,
+    "k": 0,
+    "pct": 0.0,
+    "ci95": [
+     0,
+     2.83
+    ]
+   }
+  },
+  "detected": {
+   "wallpaper": {
+    "n": 12,
+    "k": 12,
+    "pct": 100.0,
+    "ci95": [
+     75.75,
+     100.0
+    ]
+   },
+   "libphoto": {
+    "n": 2,
+    "k": 0,
+    "pct": 0.0,
+    "ci95": [
+     0,
+     65.76
+    ]
+   },
+   "docs": {
+    "n": 22,
+    "k": 20,
+    "pct": 90.91,
+    "ci95": [
+     72.18,
+     97.47
+    ]
+   },
+   "screens": {
+    "n": 6,
+    "k": 3,
+    "pct": 50.0,
+    "ci95": [
+     18.76,
+     81.24
+    ]
+   },
+   "coco": {
+    "n": 1254,
+    "k": 1225,
+    "pct": 97.69,
+    "ci95": [
+     96.7,
+     98.39
+    ]
+   }
+  },
+  "detected_coco_with_skin_closeups": {
+   "n": 1262,
+   "k": 1230,
+   "pct": 97.46,
+   "ci95": [
+    96.44,
+    98.2
+   ]
+  }
+ },
+ "dermoscopy": {
+  "threshold_on_logit": -0.9742987813190191,
+  "largest_component": 12,
+  "dropped_linked_to_test": 110,
+  "fit": {
+   "own": 344,
+   "pad": 297,
+   "scin": 303,
+   "dermnet_img": 208,
+   "wallpaper": 16,
+   "libphoto": 3,
+   "docs": 22,
+   "screens": 11,
+   "coco": 2529
+  },
+  "cal": {
+   "own": 181,
+   "pad": 136,
+   "scin": 134,
+   "dermnet_img": 95,
+   "wallpaper": 8,
+   "libphoto": 0,
+   "docs": 24,
+   "screens": 21,
+   "coco": 1199
+  },
+  "false_reject": {
+   "own_test_independent": {
+    "n": 1900,
+    "k": 21,
+    "pct": 1.11,
+    "ci95": [
+     0.72,
+     1.68
+    ]
+   },
+   "own_test_strict": {
+    "n": 1202,
+    "k": 9,
+    "pct": 0.75,
+    "ci95": [
+     0.39,
+     1.42
+    ]
+   }
+  },
+  "detected": {
+   "pad": {
+    "n": 165,
+    "k": 156,
+    "pct": 94.55,
+    "ci95": [
+     89.96,
+     97.1
+    ]
+   },
+   "scin": {
+    "n": 132,
+    "k": 132,
+    "pct": 100.0,
+    "ci95": [
+     97.17,
+     100.0
+    ]
+   },
+   "dermnet_img": {
+    "n": 97,
+    "k": 95,
+    "pct": 97.94,
+    "ci95": [
+     92.79,
+     99.43
+    ]
+   },
+   "wallpaper": {
+    "n": 12,
+    "k": 12,
+    "pct": 100.0,
+    "ci95": [
+     75.75,
+     100.0
+    ]
+   },
+   "libphoto": {
+    "n": 2,
+    "k": 2,
+    "pct": 100.0,
+    "ci95": [
+     34.24,
+     100.0
+    ]
+   },
+   "docs": {
+    "n": 22,
+    "k": 20,
+    "pct": 90.91,
+    "ci95": [
+     72.18,
+     97.47
+    ]
+   },
+   "screens": {
+    "n": 6,
+    "k": 6,
+    "pct": 100.0,
+    "ci95": [
+     60.97,
+     100.0
+    ]
+   },
+   "coco": {
+    "n": 1254,
+    "k": 1253,
+    "pct": 99.92,
+    "ci95": [
+     99.55,
+     99.99
+    ]
+   }
+  },
+  "detected_coco_with_skin_closeups": {
+   "n": 1262,
+   "k": 1261,
+   "pct": 99.92,
+   "ci95": [
+    99.55,
+    99.99
+   ]
+  }
+ }
+}

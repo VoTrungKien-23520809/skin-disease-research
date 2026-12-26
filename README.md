@@ -32,6 +32,24 @@ The image-level splits approximate a protocol studied by Mohan et al. We cannot 
 - **DermNet overlap.** The audit flagged 405 test images by exact or perceptual hash. NB81 scored 80.22% accuracy on the other 3,595 images. This is a sensitivity analysis on a subset. NB45 uses the separate source partition with 4,002 test images and should be compared separately.
 - **Alert policy.** [NB82](results/NB82/test_before_after.json) changed the melanoma threshold among the top three classes from 0.15 to 0.07 for NB69. It left classification scores unchanged. Melanoma images in the lowest alert category fell from 23 to 14, while alerts on benign images rose from 100 to 138 out of 1,596. Among the 68 melanoma images with unseen lesions, 9 remained in the lowest category under both rules. See the [decision criteria](results/NB82/protocol_locked_before_sweep.json) and [validation sweep](results/NB82/validation_sweep.csv).
 
+## Input gate
+
+The app needs to notice uploads that are not skin photographs or, in dermoscopy mode, not dermoscopic images. A logistic regression per mode uses the pooled features of the deployed backbones, which were not retrained. Negatives come mainly from COCO val2017. The [scripts](scripts/input_gate/) run in numeric order and the [aggregate report](results/input_gate/gate_report.json) includes confidence intervals.
+
+| Test images | Clinical mode rejected | Dermoscopy mode rejected |
+| --- | ---: | ---: |
+| Valid: DermNet or HAM10000, not linked to validation | 17 / 3,948 (0.43%) | 21 / 1,900 (1.11%) |
+| Valid: also not linked to classifier training images | 13 / 3,540 (0.37%) | 9 / 1,202 (0.75%) |
+| Unrelated: COCO | 1,225 / 1,254 (97.7%) | 1,253 / 1,254 (99.9%) |
+
+- **Independence.** Images linked by lesion, patient, case, SHA-256 or pHash distance up to 4 stay in one part. The classifier test sets were not used for fitting or for the threshold. Seventeen COCO close-ups of human skin were excluded by eye after viewing about 570 of the most skin-like images.
+- **Same features everywhere.** Dermoscopy features are the mean of the original and mirrored views in fitting, evaluation and the app. An earlier version mixed one-view and two-view features. Refitting left the HAM10000 and COCO counts unchanged.
+- **Real lesions can be rejected.** On all 2,003 HAM10000 test images the gate rejected 22, including 3 of 239 melanomas and 3 of 106 basal cell carcinomas. The service classified all six correctly and raised its cancer alert, so the app shows that alert beside the rejection notice. The cost is that some unrelated photos show it too: 45 of 585 rejected COCO images in clinical mode and 175 of 600 in dermoscopy mode.
+- **Service check.** On 120 original HAM10000 files the service matched the archived gate decision 120 times and the NB69 class 119 times. See [service checks](results/input_gate/service_checks.json). Strongly compressed ISIC copies of 100 of these images changed the predicted class in 10 cases, with 93 correct in both versions.
+- **Limits.** Healthy skin is accepted on purpose. Screenshots and document scans were too few for a reliable rate.
+
+Run the scripts from one working folder, because each step reads earlier outputs. They need `DERMA_DATA` to point to a folder with the image datasets, the NB69–NB72 outputs and the backend repository. Steps 1–3 and 6 run in the backend environment. Steps 4 and 5 also need OpenCV, SciPy and scikit-learn. The list of excluded COCO files, `coco_excluded.json`, is kept with the private inputs. `verify.py` does not cover this section.
+
 ## Verify the archived results
 
 Install [uv](https://docs.astral.sh/uv/) and run these commands from the repository root. The lockfile covers the local evaluation scripts on Python 3.12. No GPU, images, cloud account or private files are needed for this check.

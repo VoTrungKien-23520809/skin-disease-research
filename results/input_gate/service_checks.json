@@ -1,0 +1,65 @@
+{
+ "gate_sha256": "77ec33c55d2a964274787b3d620b6385c17f169ae996f2b3df567f84d2f21c8e",
+ "ham_full_test_rejected": {
+  "all": [
+   22,
+   2003
+  ],
+  "nv": [
+   9,
+   1338
+  ],
+  "mel": [
+   3,
+   239
+  ],
+  "bcc": [
+   3,
+   106
+  ],
+  "bkl": [
+   2,
+   206
+  ],
+  "df": [
+   2,
+   22
+  ],
+  "vasc": [
+   3,
+   30
+  ]
+ },
+ "service_on_original_files": {
+  "images": 120,
+  "selection": "100 random benchmark images plus every test image the gate rejects",
+  "same_class_as_NB69": 119,
+  "same_gate_decision": 120,
+  "max_confidence_gap": 0.0178,
+  "max_gate_score_gap": 0.0751,
+  "rejected_mel_or_bcc_with_cancer_alert": [
+   6,
+   6
+  ]
+ },
+ "compressed_copies": {
+  "images": 100,
+  "median_kb": 26,
+  "same_class_as_original": 90,
+  "correct_original": 93,
+  "correct_compressed": 93,
+  "rejected_original": 2,
+  "rejected_compressed": 3
+ },
+ "rejected_coco_with_cancer_alert": {
+  "sample": 600,
+  "clinical": [
+   45,
+   585
+  ],
+  "dermoscopy": [
+   175,
+   600
+  ]
+ }
+}
