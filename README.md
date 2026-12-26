@@ -44,11 +44,12 @@ The app needs to notice uploads that are not skin photographs or, in dermoscopy 
 
 - **Independence.** Images linked by lesion, patient, case, SHA-256 or pHash distance up to 4 stay in one part. The classifier test sets were not used for fitting or for the threshold. Seventeen COCO close-ups of human skin were excluded by eye after viewing about 570 of the most skin-like images.
 - **Same features everywhere.** Dermoscopy features are the mean of the original and mirrored views in fitting, evaluation and the app. An earlier version mixed one-view and two-view features. Refitting left the HAM10000 and COCO counts unchanged.
-- **Real lesions can be rejected.** On all 2,003 HAM10000 test images the gate rejected 22, including 3 of 239 melanomas and 3 of 106 basal cell carcinomas. The service classified all six correctly and raised its cancer alert, so the app shows that alert beside the rejection notice. The cost is that some unrelated photos show it too: 45 of 585 rejected COCO images in clinical mode and 175 of 600 in dermoscopy mode.
+- **Real lesions can be rejected.** On all 2,003 HAM10000 test images the gate rejected 22, including 3 of 239 melanomas and 3 of 106 basal cell carcinomas. The service classified all six correctly and raised its cancer alert, so the app shows that alert beside the rejection notice. The classification and alert rules were not changed.
+- **The alert also appears on unrelated photos.** Among the 1,254 held-out COCO images, the cancer alert appeared on 76 of the 1,225 rejected in clinical mode (**6.20%**) and on 345 of the 1,253 rejected in dermoscopy mode (**27.53%**). The classifiers know only skin classes, so they assign one to any photo. See [alert counts](results/input_gate/alerts_on_rejected.json). These runs used the original files without phone-side compression.
 - **Service check.** On 120 original HAM10000 files the service matched the archived gate decision 120 times and the NB69 class 119 times. See [service checks](results/input_gate/service_checks.json). Strongly compressed ISIC copies of 100 of these images changed the predicted class in 10 cases, with 93 correct in both versions.
 - **Limits.** Healthy skin is accepted on purpose. Screenshots and document scans were too few for a reliable rate.
 
-Run the scripts from one working folder, because each step reads earlier outputs. They need `DERMA_DATA` to point to a folder with the image datasets, the NB69–NB72 outputs and the backend repository. Steps 1–3 and 6 run in the backend environment. Steps 4 and 5 also need OpenCV, SciPy and scikit-learn. The list of excluded COCO files, `coco_excluded.json`, is kept with the private inputs. `verify.py` does not cover this section.
+Steps 1–4 extract features and hashes from the image datasets. The private archive contains their outputs, so step 5 can be replayed without images or a GPU. To rebuild everything, run the scripts from one working folder with `coco_excluded.json` in it and set `DERMA_DATA` to a folder with the image datasets, the NB69–NB72 outputs and the backend repository. Steps 1–3, 6 and 7 use the backend environment. Step 4 also needs OpenCV and SciPy.
 
 ## Verify the archived results
 
@@ -59,17 +60,17 @@ uv sync --locked
 uv run --locked python scripts/verify.py
 ```
 
-The verifier recomputes 20 classification rows from confusion matrices, compares them with the recorded metrics, and checks four-view augmentation totals and alert counts.
+The verifier recomputes 20 classification rows from confusion matrices, compares them with the recorded metrics, and checks four-view augmentation totals, alert counts and input gate rates.
 
 ### Replay evaluation with authorized inputs
 
-The private archive `Derma-Research-Inputs-v1.zip` contains split manifests, prediction tables, saved probabilities and selection metadata. It contains image-level identifiers. Keep it outside Git and share only with authorized reviewers. Extract it at the repository root so the files are under `inputs/`. Then run:
+The private archive `Derma-Research-Inputs-v2.zip` contains split manifests, prediction tables, saved probabilities, selection metadata and the input gate features. It replaces v1, which lacks the gate files. It contains image-level identifiers. Keep it outside Git and share only with authorized reviewers. Extract it at the repository root so the files are under `inputs/`. Then run:
 
 ```sh
 uv run --locked python scripts/verify.py --replay
 ```
 
-The replay verifies all 36 files against [input_hashes.json](input_hashes.json), reruns NB80–82, and checks the ensemble summaries, confusion matrices, alert selection, before/after counts and overlap analysis against the archive. It writes to `reproduced/` and leaves `results/` intact. The [sensitivity script](scripts/sensitivity.py) also computes an exact paired McNemar test at the image level. Multiple images may come from one lesion, so image-level observations can be dependent.
+The replay verifies all 49 files against [input_hashes.json](input_hashes.json), reruns NB80–82, refits the input gate and compares its weights and rates with the deployed version, and checks the ensemble summaries, confusion matrices, alert selection, before/after counts and overlap analysis against the archive. It writes to `reproduced/` and leaves `results/` intact. The [sensitivity script](scripts/sensitivity.py) also computes an exact paired McNemar test at the image level. Multiple images may come from one lesion, so image-level observations can be dependent.
 
 ## Experiment index
 

@@ -1,0 +1,14 @@
+{
+ "clinical": {
+  "test_images": 1254,
+  "rejected": 1225,
+  "cancer_alert": 76,
+  "pct_of_rejected": 6.2
+ },
+ "dermoscopy": {
+  "test_images": 1254,
+  "rejected": 1253,
+  "cancer_alert": 345,
+  "pct_of_rejected": 27.53
+ }
+}

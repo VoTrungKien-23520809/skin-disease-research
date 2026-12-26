@@ -50,16 +50,5 @@
   "correct_compressed": 93,
   "rejected_original": 2,
   "rejected_compressed": 3
- },
- "rejected_coco_with_cancer_alert": {
-  "sample": 600,
-  "clinical": [
-   45,
-   585
-  ],
-  "dermoscopy": [
-   175,
-   600
-  ]
  }
 }

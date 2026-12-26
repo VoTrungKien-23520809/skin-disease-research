@@ -16,11 +16,12 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 R = os.environ['DERMA_DATA'].rstrip('/\\') + '/'  # folder with the datasets, the NB69-NB72 outputs and the backend
-F = pickle.load(open('feat.pkl', 'rb')); C = pickle.load(open('coco_feat.pkl', 'rb')); H = pickle.load(open('hashes.pkl', 'rb'))
-T = pickle.load(open('feat_derm_tta.pkl', 'rb'))  # mean of original and mirrored view, as in NB71 and in the app
+IN = os.environ.get('GATE_INPUTS', '.') + '/'  # folder with the outputs of steps 1-4. Results go to the current folder
+F, C, H, T = (pickle.load(open(IN + n, 'rb')) for n in ('feat.pkl', 'coco_feat.pkl', 'hashes.pkl', 'feat_derm_tta.pkl'))
+# T:  # mean of original and mirrored view, as in NB71 and in the app
 PATHS = {**{k: v for k, v in F['paths'].items() if k not in ('ham_img', 'oos')}, 'coco': C['paths']['coco']}
 FEAT = lambda m, k: T[k] if m == 'dermoscopy' else (C if k == 'coco' else F)[m, k]
-EXCLUDED = set(json.load(open('coco_excluded.json', encoding='utf8')))
+EXCLUDED = set(json.load(open(IN + 'coco_excluded.json', encoding='utf8')))
 OWN = {
  'clinical': (R + '70_dermnet23_mohan_random_split_dinov2b_392/dermnet23_mohan_random_split_seed42.csv', R + '72_dermnet23_nb70_gradcam_svm/random_split_392px_full_seed42', None),
  'dermoscopy': (R + 'experiment41_mohan_ham10000_split_seed42/ham10000_mohan_candidate_split_seed42.csv', R + '71_ham10000_nb69_gradcam_svm/mohan_448px_full_seed42', 'lesion_id')}
@@ -57,7 +58,7 @@ def wilson(k, n, z=1.96):
     p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** .5
     return [round(100 * max(0, (c - h) / d), 2), round(100 * (c + h) / d, 2)]
 
-out, report = {}, {'coco_excluded': len(EXCLUDED)}
+out, coco_test, report = {}, {}, {'coco_excluded': len(EXCLUDED)}
 for mode, (man, fdir, group) in OWN.items():
     d = pd.read_csv(man); S = {s: d[d.split == s].reset_index(drop=True) for s in ('train', 'validation', 'test')}
     xv, xt = (np.load(f'{fdir}/features_{s}.npy') for s in ('validation', 'test')); assert len(xv) == len(S['validation']) and len(xt) == len(S['test'])
@@ -92,9 +93,10 @@ for mode, (man, fdir, group) in OWN.items():
     for a in ('false_reject', 'detected'):
         for k, v in rep[a].items(): print(f"  {a:12} {k:22} {v['k']:5}/{v['n']:<5} {v['pct']}%  CI {v['ci95']}")
     print('   coco incl. close-ups', rep['detected_coco_with_skin_closeups'])
+    coco_test[mode] = sorted(base(p) for p, a, e in zip([PATHS[k][i] for k in good[1:] + bad for i in FEAT(mode, k)[1]], part[len(xv):], (exc | (src != 'coco'))[len(xv):]) if a == 'test' and not e)
     P = np.array([p for k in good[1:] + bad for p in [PATHS[k][i] for i in FEAT(mode, k)[1]]]); q = (src[len(xv):] == 'coco') & (s[len(xv):] >= t)
     pickle.dump([(p, a) for p, a in zip(P[q], part[len(xv):][q])], open(f'coco_accepted_{mode}.pkl', 'wb'))
 mf = json.load(open(R + 'skin-disease-backend/model_manifest.json'))
 sha = {'clinical': mf['checkpoints/dermnet/best_model.pt'], 'dermoscopy': mf['checkpoints/ham/best_model.pt']}
 np.savez(sys.argv[1], metadata=json.dumps({'backbone_sha256': sha, 'report': report}), **out)
-json.dump(report, open('gate_report.json', 'w', encoding='utf8'), indent=1); print('saved')
+json.dump(report, open('gate_report.json', 'w', encoding='utf8'), indent=1); json.dump(coco_test, open('coco_test.json', 'w')); print('saved')

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -138,6 +139,43 @@ def summary():
     return pd.DataFrame(rows)
 
 
+def check_gate():
+    """Aggregate files of the input gate agree with each other."""
+    report = load(RESULTS / "input_gate/gate_report.json")
+    alerts = load(RESULTS / "input_gate/alerts_on_rejected.json")
+    for mode, a in alerts.items():
+        rates = report[mode]
+        for r in [*rates["false_reject"].values(), *rates["detected"].values()]:
+            assert r["pct"] == round(100 * r["k"] / r["n"], 2)
+        coco = rates["detected"]["coco"]
+        assert (a["test_images"], a["rejected"]) == (coco["n"], coco["k"])
+        assert a["pct_of_rejected"] == round(100 * a["cancer_alert"] / a["rejected"], 2)
+
+
+def replay_gate():
+    """Refit the input gate from the saved features and compare it with the deployed one."""
+    source, out = BASE / "inputs/input_gate", BASE / "reproduced/input_gate"
+    out.mkdir(parents=True, exist_ok=True)
+    script = BASE / "scripts/input_gate/5_train_gate.py"
+    env = {**os.environ, "DERMA_DATA": str(BASE / "inputs"), "GATE_INPUTS": str(source)}
+    subprocess.run(
+        [sys.executable, "-X", "utf8", str(script), "input_gate.npz"], cwd=out, env=env, check=True
+    )
+    new, old = np.load(out / "input_gate.npz"), np.load(source / "input_gate.npz")
+    for mode in ("clinical", "dermoscopy"):
+        for part in ("weight", "bias"):
+            np.testing.assert_allclose(new[f"{mode}_{part}"], old[f"{mode}_{part}"], atol=1e-6)
+    got, expected = (
+        load(folder / "gate_report.json") for folder in (out, RESULTS / "input_gate")
+    )
+    for report in (got, expected):
+        for mode in ("clinical", "dermoscopy"):
+            report[mode]["threshold_on_logit"] = round(report[mode]["threshold_on_logit"], 6)
+    assert got == expected
+    assert load(out / "coco_test.json") == load(source / "coco_test.json")
+    print("The refitted input gate matched the deployed weights and the archived report.")
+
+
 def replay():
     for name, digest in load(BASE / "input_hashes.json").items():
         path = BASE / name
@@ -177,6 +215,7 @@ def replay():
     assert load(BASE / "reproduced/sensitivity.json") == load(
         RESULTS / "sensitivity.json"
     )
+    replay_gate()
     print("NB80, NB81 and NB82 matched the archived summaries and ensemble matrices.")
 
 
@@ -195,8 +234,9 @@ if __name__ == "__main__":
     alerts = load(RESULTS / "NB82/test_before_after.json")
     assert [alerts[k]["mel_reference"] for k in ("old_A", "new")] == [23, 14]
     assert [alerts[k]["benign_alert"] for k in ("old_A", "new")] == [100, 138]
+    check_gate()
     print(
-        f"Verified {len(expected)} classification rows, augmentation counts and NB82 alert counts."
+        f"Verified {len(expected)} classification rows, augmentation counts, NB82 alert counts and input gate rates."
     )
     if args.replay:
         replay()

@@ -21,15 +21,6 @@ n = len(K)
 print('originals', n, 'same class as NB69', sum(K[i][0] == ref[i][0] for i in K), 'max confidence gap', round(max(abs(K[i][1] - ref[i][1]) for i in K), 4), 'same gate decision', sum((K[i][2] >= 0) == (ref[i][2] >= 0) for i in K), 'max score gap', round(max(abs(K[i][2] - ref[i][2]) for i in K), 4))
 for i in K:
     if K[i][2] < 0 and pos[i][1] in ('mel', 'bcc', 'akiec'): print('  rejected, true', pos[i][1], 'pred', K[i][0], round(K[i][1], 4), 'score', round(K[i][2], 3), 'cancer alert', K[i][3])
-P = {Path(p).stem: p for p in pickle.load(open('feat.pkl', 'rb'))['paths']['ham_img']}; I = {i: run(p) for i, p in P.items() if i in K}
+P = {Path(p).stem: os.path.join(R, p) for p in pickle.load(open('feat.pkl', 'rb'))['paths']['ham_img']}; I = {i: run(p) for i, p in P.items() if i in K}
 acc = lambda D: sum(D[i][0] == pos[i][1] for i in I)
 print('same images, ISIC files (about 26 KB) vs originals (about 300 KB):', len(I), 'same class', sum(I[i][0] == K[i][0] for i in I), 'correct originals', acc(K), 'correct ISIC', acc(I), 'rejected originals', sum(K[i][2] < 0 for i in I), 'rejected ISIC', sum(I[i][2] < 0 for i in I))
-
-# How often a rejected unrelated photo would also show the cancer alert.
-L = np.random.default_rng(3).choice(sorted(glob.glob(R + 'coco_val2017/val2017/*.jpg')), 600, replace=False)
-for mode in ('clinical', 'dermoscopy'):
-    n = a = 0
-    for p in L:
-        r = sv.predict(ImageOps.exif_transpose(Image.open(p)).convert('RGB'), mode)
-        if not r['input_check']['accepted']: n += 1; a += malignant_in_top3(mode, r['top_predictions'])
-    print(mode, 'rejected', n, 'with cancer alert', a)

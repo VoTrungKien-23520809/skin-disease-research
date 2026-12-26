@@ -34,5 +34,18 @@
   "inputs/79_dermnet23_dinov2b_448_seed43/random_split_448px_full_seed43/validation_proba_none.npy": "8c09f074e75021ec81e6d9bfbc45d3f8a9c875122dab870bcfe973dc5e598640",
   "inputs/experiment41_mohan_ham10000_split_seed42/ham10000_mohan_candidate_split_seed42.csv": "27c5fedb24bcc8f0e7941fdc8ed641630ceaceda53b56162fd429eac18a54892",
   "inputs/experiment45_mohan_dermnet23_source_split_seed42/dermnet23_mohan_source_split_seed42.csv": "2bc80f6df85fce0c2c30c1bf157fcc47bcd944e56f460555c045013bfae870da",
-  "inputs/experiment45_mohan_dermnet23_source_split_seed42/split_audit_seed42.json": "811ee41f6653c6a04aa4dee1bf2a982ab12aca7e666861a0d6c5f0a855dbd1a5"
+  "inputs/experiment45_mohan_dermnet23_source_split_seed42/split_audit_seed42.json": "811ee41f6653c6a04aa4dee1bf2a982ab12aca7e666861a0d6c5f0a855dbd1a5",
+  "inputs/71_ham10000_nb69_gradcam_svm/mohan_448px_full_seed42/features_test.npy": "211fd84cd9da0c753381040732b777c861a5bfc4ede8efd75b91b8645b7bcfc6",
+  "inputs/71_ham10000_nb69_gradcam_svm/mohan_448px_full_seed42/features_validation.npy": "90ec5d4630c6716df01b0a04ea290b4e79b885a43fd60a884d89fc203c58b7b5",
+  "inputs/72_dermnet23_nb70_gradcam_svm/random_split_392px_full_seed42/features_test.npy": "c92c4951371c4f9fa176e6aaa77332f483e513bcafa0010eecefeee63214cea5",
+  "inputs/72_dermnet23_nb70_gradcam_svm/random_split_392px_full_seed42/features_validation.npy": "f349b5a6b36e30a2dfc96e7cab61f92447222bde26894609e349b4da21819e63",
+  "inputs/input_gate/coco_excluded.json": "7adb2d19d724d9153127e83d19ea5e6f4252b352c596858cd41b679fa5635b8a",
+  "inputs/input_gate/coco_feat.pkl": "28393e82dff7ef7a8d6d015d9261a7755a463d3080c099aee9de017e0b88fb94",
+  "inputs/input_gate/coco_test.json": "987b21cc934127721feeff108b37cfdaa964fb7c02e3d4f950427413cf951343",
+  "inputs/input_gate/feat.pkl": "4f59fa971941b58c75ae3516051accd8e2baaaf85755afc30ef8c32d43d67f8a",
+  "inputs/input_gate/feat_derm_tta.pkl": "7cc3af8333e5223d2b41dc2f60833424349486ad3bca8183cccc470eaa4eaa1d",
+  "inputs/input_gate/hashes.pkl": "e885bb3baa01c7106a7fd7e608a86193d1177fcdade2860163f34cc862f73de5",
+  "inputs/input_gate/input_gate.npz": "77ec33c55d2a964274787b3d620b6385c17f169ae996f2b3df567f84d2f21c8e",
+  "inputs/scin_raw/scin_cases.csv": "2a4aa1cc1171cbb111c9445353004804301ae382a301ad3b3db1814d8ea5548c",
+  "inputs/skin-disease-backend/model_manifest.json": "fb8d450af95a16fabf008a2f14568c603a7635d5ca6e80302c230168464b2edf"
 }
