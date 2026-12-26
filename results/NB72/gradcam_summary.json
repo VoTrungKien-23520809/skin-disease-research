@@ -1,0 +1,13 @@
+{
+  "status": "COMPLETE",
+  "checkpoint": "70_dermnet23_mohan_random_split_dinov2b_392/random_split_392px_full_seed42/best_model.pt",
+  "checkpoint_sha256": "7c253523f04f159610720adb5bbdd9e18df5301db3d66fd4a33de78dc426ede7",
+  "target_layer": "dinov2.encoder.layer[-1].norm1",
+  "gradcam_score": "predicted_class_logit",
+  "gradcam_dtype": "float32",
+  "sampling": "uniform without replacement, seed 42, test sorted by relative_path",
+  "random_cases_correct": 7,
+  "random_cases": 10,
+  "lesion_mask": "không dùng (ảnh lâm sàng)",
+  "all_test": null
+}

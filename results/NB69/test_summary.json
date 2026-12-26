@@ -1,0 +1,80 @@
+{
+  "status": "COMPLETE",
+  "notebook": "69_ham10000_dinov2b_448_llrd_ema_tta",
+  "split_protocol": "mohan_candidate_image_split_nb41",
+  "model": "facebook/dinov2-base",
+  "image_size": 448,
+  "selection": {
+    "best_epoch": 26,
+    "weights_variant": "raw",
+    "tta": "hflip"
+  },
+  "test_selected": {
+    "images": 2003,
+    "correct": 1869,
+    "accuracy": 0.9331003494757864,
+    "macro_precision": 0.8771956389810329,
+    "macro_recall": 0.8987250177508121,
+    "macro_f1": 0.8853663223971765,
+    "weighted_f1": 0.9328176870900364,
+    "balanced_accuracy": 0.8987250177508121,
+    "top3_accuracy": 0.9920119820269596
+  },
+  "test_all_tta_for_reference": {
+    "none": {
+      "images": 2003,
+      "correct": 1864,
+      "accuracy": 0.9306040938592112,
+      "macro_precision": 0.872530275675909,
+      "macro_recall": 0.8934836770286154,
+      "macro_f1": 0.8799103689162818,
+      "weighted_f1": 0.9303625334104003,
+      "balanced_accuracy": 0.8934836770286154,
+      "top3_accuracy": 0.9915127309036446
+    },
+    "hflip": {
+      "images": 2003,
+      "correct": 1869,
+      "accuracy": 0.9331003494757864,
+      "macro_precision": 0.8771956389810329,
+      "macro_recall": 0.8987250177508121,
+      "macro_f1": 0.8853663223971765,
+      "weighted_f1": 0.9328176870900364,
+      "balanced_accuracy": 0.8987250177508121,
+      "top3_accuracy": 0.9920119820269596
+    },
+    "dihedral8": {
+      "images": 2003,
+      "correct": 1867,
+      "accuracy": 0.9321018472291562,
+      "macro_precision": 0.8732143973311652,
+      "macro_recall": 0.8920975656895743,
+      "macro_f1": 0.8801067010272543,
+      "weighted_f1": 0.9317907899854846,
+      "balanced_accuracy": 0.8920975656895743,
+      "top3_accuracy": 0.9925112331502746
+    }
+  },
+  "test_strata_accuracy_selected": {
+    "lesion_seen_in_train": {
+      "images": 725,
+      "accuracy": 0.9255172413793104
+    },
+    "lesion_seen_only_in_validation": {
+      "images": 50,
+      "accuracy": 0.88
+    },
+    "lesion_new": {
+      "images": 1228,
+      "accuracy": 0.9397394136807817
+    }
+  },
+  "mohan_reference": {
+    "source": "Mohan et al., Bảng VI, DINOv2-Base",
+    "accuracy": 0.9745,
+    "precision": 0.9563,
+    "recall": 0.9742,
+    "f1": 0.9646
+  },
+  "best_model_sha256": "24abcbe35cf7436ab2cef243ed5f4b3510ff89bd51805f17a4db818769341b80"
+}

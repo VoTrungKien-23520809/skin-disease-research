@@ -1,0 +1,55 @@
+{
+  "selected_on": "validation",
+  "test_images_opened": false,
+  "features": "76_ham10000_nb69_continue checkpoint đã khóa, TTA dihedral8",
+  "finetuned_head_validation": {
+    "images": 801,
+    "correct": 749,
+    "accuracy": 0.9350811485642946,
+    "macro_precision": 0.9183586964998325,
+    "macro_recall": 0.9012779615929013,
+    "macro_f1": 0.9089789465219057,
+    "weighted_f1": 0.9349627822493944,
+    "balanced_accuracy": 0.9012779615929013,
+    "top3_accuracy": 0.9962546816479401
+  },
+  "per_family": {
+    "logistic": {
+      "setting": "C=0.01, cw=None",
+      "images": 801,
+      "correct": 751,
+      "accuracy": 0.9375780274656679,
+      "macro_precision": 0.9278555868029551,
+      "macro_recall": 0.8965457243724312,
+      "macro_f1": 0.9105391736305316,
+      "weighted_f1": 0.9368389979962475,
+      "balanced_accuracy": 0.8965457243724312,
+      "top3_accuracy": 0.9950062421972534
+    },
+    "linear_svm": {
+      "setting": "C=0.01, cw=None",
+      "images": 801,
+      "correct": 748,
+      "accuracy": 0.9338327091136079,
+      "macro_precision": 0.9123982180619717,
+      "macro_recall": 0.8910781102211677,
+      "macro_f1": 0.9003295717218418,
+      "weighted_f1": 0.933216578522497,
+      "balanced_accuracy": 0.8910781102211677,
+      "top3_accuracy": 0.9700374531835206
+    },
+    "rbf_svm": {
+      "setting": "C=10.0, cw=balanced",
+      "images": 801,
+      "correct": 751,
+      "accuracy": 0.9375780274656679,
+      "macro_precision": 0.9227752937075782,
+      "macro_recall": 0.8948203237156427,
+      "macro_f1": 0.9076715809250091,
+      "weighted_f1": 0.9371852076719429,
+      "balanced_accuracy": 0.8948203237156427,
+      "top3_accuracy": 0.9925093632958801
+    }
+  },
+  "best_family_by_validation": "logistic"
+}

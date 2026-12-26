@@ -1,0 +1,96 @@
+# Derma · Skin disease classification research
+
+Research artifacts for the undergraduate thesis of **Võ Trung Kiên (23520809)** at the University of Information Technology, VNU-HCM. This repository follows the experiment IDs in Appendix A. It covers two separate tasks: seven-class classification of dermoscopic images from HAM10000 and 23-class classification of clinical photographs from DermNet.
+
+Start with the [test results](results/comparison.csv), [split audits](results/splits/) and [overlap analysis](results/sensitivity.json). The [FastAPI backend](https://github.com/VoTrungKien-23520809/skin-disease-backend) and [Android client](https://github.com/VoTrungKien-23520809/skin-disease-mobile) are maintained separately. This is a research prototype for studying model behavior. It has no clinical validation.
+
+## Main results
+
+Each pair uses the same test images within its dataset. Accuracy is top-1. Macro-F1 gives each class equal weight. The CSV stores fractions and includes macro precision and recall.
+
+| Dataset | Configuration | Correct / total | Accuracy | Macro-F1 |
+| --- | --- | ---: | ---: | ---: |
+| HAM10000 | [NB69](results/NB69/) · deployed DINOv2-Base, linear head, horizontal flip | 1,869 / 2,003 | 93.31% | 88.54% |
+| HAM10000 | [NB80](results/NB80/ensemble_summary.json) · research ensemble | 1,895 / 2,003 | 94.61% | 90.87% |
+| DermNet | [NB72](results/NB72/) · deployed DINOv2-Base features with RBF SVM | 3,105 / 4,000 | 77.63% | 75.02% |
+| DermNet | [NB81](results/NB81/ensemble_summary.json) · research ensemble | 3,150 / 4,000 | 78.75% | 76.06% |
+
+The ensembles average neural-head probabilities using validation-selected weights. NB80 weights NB69, NB73, NB74, NB76 and NB77 in the ratio **1:1:2:0:2**. NB81 weights NB70, NB78 and NB79 in the ratio **1.5:0.5:1**. The zero weight excludes NB76 at inference.
+
+The [inference benchmark](results/benchmark/summary.csv) measures server-side execution on an RTX 5060 Laptop GPU over 100 images per dataset. Median classification times for the deployed models were **74.9 ms** on HAM10000 and **33.1 ms** on DermNet. Including Grad-CAM took **133.4 ms** and **75.6 ms** respectively. Ensemble classification took **480.3 ms** and **88.1 ms**. These timings exclude network latency. Redownloaded ISIC files were used for HAM timing only. The scores above use the dataset files, before any phone-side JPEG compression.
+
+## How to interpret the scores
+
+The image-level splits approximate a protocol studied by Mohan et al. We cannot establish that the image IDs match the authors' partitions. The test sets were reused across experiments. Treat comparisons as retrospective, even where a run locked its configuration on validation.
+
+| Partition | Train | Validation | Test |
+| --- | ---: | ---: | ---: |
+| HAM10000 · candidate split, seed 42 | 7,211 | 801 | 2,003 |
+| DermNet · random split, seed 42 | 14,009 | 1,550 | 4,000 |
+
+- **HAM10000 overlap.** The 2,003 test images represent 1,886 lesions. For 725 images the same lesion appears in training, and another 50 share a lesion with validation only. On the remaining 1,228 images, macro-F1 was 82.86% for NB69 and 85.00% for NB80. NB69 correctly classified 54 of 68 melanoma images in this subset, compared with 52 for NB80. The gain in overall macro-F1 did not translate into more correct melanoma predictions here.
+- **DermNet overlap.** The audit flagged 405 test images by exact or perceptual hash. NB81 scored 80.22% accuracy on the other 3,595 images. This is a sensitivity analysis on a subset. NB45 uses the separate source partition with 4,002 test images and should be compared separately.
+- **Alert policy.** [NB82](results/NB82/test_before_after.json) changed the melanoma threshold among the top three classes from 0.15 to 0.07 for NB69. It left classification scores unchanged. Melanoma images in the lowest alert category fell from 23 to 14, while alerts on benign images rose from 100 to 138 out of 1,596. Among the 68 melanoma images with unseen lesions, 9 remained in the lowest category under both rules. See the [decision criteria](results/NB82/protocol_locked_before_sweep.json) and [validation sweep](results/NB82/validation_sweep.csv).
+
+## Verify the archived results
+
+Install [uv](https://docs.astral.sh/uv/) and run these commands from the repository root. The lockfile covers the local evaluation scripts on Python 3.12. No GPU, images, cloud account or private files are needed for this check.
+
+```sh
+uv sync --locked
+uv run --locked python scripts/verify.py
+```
+
+The verifier recomputes 20 classification rows from confusion matrices, compares them with the recorded metrics, and checks four-view augmentation totals and alert counts.
+
+### Replay evaluation with authorized inputs
+
+The private archive `Derma-Research-Inputs-v1.zip` contains split manifests, prediction tables, saved probabilities and selection metadata. It contains image-level identifiers. Keep it outside Git and share only with authorized reviewers. Extract it at the repository root so the files are under `inputs/`. Then run:
+
+```sh
+uv run --locked python scripts/verify.py --replay
+```
+
+The replay verifies all 36 files against [input_hashes.json](input_hashes.json), reruns NB80–82, and checks the ensemble summaries, confusion matrices, alert selection, before/after counts and overlap analysis against the archive. It writes to `reproduced/` and leaves `results/` intact. The [sensitivity script](scripts/sensitivity.py) also computes an exact paired McNemar test at the image level. Multiple images may come from one lesion, so image-level observations can be dependent.
+
+## Experiment index
+
+The 12 Colab notebooks retain their original Vietnamese explanations and experiment numbers. NB80–82 are Python analyses. Only the full runs relevant to the thesis are archived here. Notebook outputs, exploratory pilots, raw images, checkpoints and per-image predictions are excluded from Git.
+
+| ID | Question or configuration | Evidence |
+| --- | --- | --- |
+| [45](notebooks/45_mohan_dermnet23_source_split_colab.ipynb) | DermNet source partition, DINOv2-Base at 256 px | [Source baseline](results/NB45/) |
+| [60](notebooks/60_ham10000_mohan_candidate_b2_cbam_svm_colab.ipynb) | HAM10000 EfficientNet-B2 + CBAM with external classifiers | [Head comparison](results/NB60/test_comparison.csv) |
+| [69](notebooks/69_ham10000_dinov2b_448_llrd_ema_tta_colab.ipynb) | HAM10000 DINOv2-Base at 448 px, layer-wise learning rates, EMA and test-time augmentation | [Selected model](results/NB69/) |
+| [70](notebooks/70_dermnet23_mohan_random_split_dinov2b_392_colab.ipynb) | DermNet random partition, DINOv2-Base at 392 px | [Linear baseline](results/NB70/) |
+| [71](notebooks/71_ham10000_nb69_gradcam_svm_colab.ipynb) | Frozen NB69 features, classifier comparison and Grad-CAM | [HAM heads](results/NB71/) |
+| [72](notebooks/72_dermnet23_nb70_gradcam_svm_colab.ipynb) | Frozen NB70 features, classifier comparison and Grad-CAM | [DermNet heads](results/NB72/) |
+| [73](notebooks/73_ham10000_aug4x_dinov2b_cbam_colab.ipynb) | HAM10000 DINOv2-Base + CBAM, four training views | [Augmentation and metrics](results/NB73/) |
+| [74](notebooks/74_ham10000_aug4x_b2_cbam_from_nb60_colab.ipynb) | Fine-tune NB60 with four training views at 260 px | [Augmentation and metrics](results/NB74/) |
+| [76](notebooks/76_ham10000_nb69_continue_colab.ipynb) | Continue training NB69 at 448 px | [Training history and metrics](results/NB76/) |
+| [77](notebooks/77_ham10000_dinov2b_518_seed43_colab.ipynb) | HAM10000 DINOv2-Base at 518 px, training seed 43 | [Metrics](results/NB77/) |
+| [78](notebooks/78_dermnet23_aug4x_b2_cbam_colab.ipynb) | DermNet EfficientNet-B2 + CBAM at 300 px, four training views | [Augmentation and metrics](results/NB78/) |
+| [79](notebooks/79_dermnet23_dinov2b_448_seed43_colab.ipynb) | DermNet DINOv2-Base at 448 px, training seed 43 | [Metrics](results/NB79/) |
+| [80](scripts/ensemble.py) | HAM10000 weighted ensemble, argument `ham` | [Ensemble](results/NB80/) |
+| [81](scripts/ensemble.py) | DermNet weighted ensemble, argument `derm` | [Ensemble](results/NB81/) |
+| [82](scripts/mel_alert_rule.py) | Select the HAM alert rule on validation, then evaluate on test | [Alert trade-off](results/NB82/) |
+
+### Reading the original run metadata
+
+- NB74 uses `efficientnet_b2.ra_in1k` with CBAM. A copied configuration field mentions DINOv2. Logistic regression led the three separately fitted classifiers with **90.89% validation** and **91.26% test** accuracy. The network's own head scored **91.01% validation** and **91.51% test**. It was outside that three-way selection.
+- NB72 uses the DermNet checkpoint from NB70 despite an inherited NB69 label. Notebook Grad-CAM illustrates the neural head. The deployed DermNet explanation differentiates the continuous SVM score in the backend.
+
+## Retrain in Google Colab
+
+1. Use a GPU runtime and a fresh `MyDrive/KLTN_Skin_Disease/` directory. The notebooks install their own training dependencies and fetch [HAM10000](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000) and [DermNet](https://www.kaggle.com/datasets/shubhamgoel27/dermnet) through KaggleHub. Ensure dataset access and follow the source terms. Keep credentials in Colab Secrets.
+2. Copy the split files listed below from the private `inputs/` folder into the Drive project directory, preserving the relative paths. Keep cached prediction folders separate from fresh training outputs. NB60 now reads the same hash-checked split CSV from Drive instead of embedding it.
+3. Review the settings cell before running all cells. NB45 and NB60 default to `full`. The other notebooks default to `pilot`. Use `RUN_MODE = "full"` for the reported protocols and `SPLIT = "mohan"` where supported. Keep seed 42 for the partition even when training with seed 43. Check the final cell for runtime disconnection.
+4. Run **60 → 74**, **69 → 71 and 76**, and **70 → 72** in dependency order. NB74 needs `selected_ema.pt` from NB60. Keep each full output directory, including the checkpoint and selection files, for the dependent notebooks. NB73 and NB77 train independently. NB78 and NB79 use the fixed NB70 partition. NB45 is a separate baseline.
+5. In NB73, NB74 and NB78, four views per training image yield 28,844 HAM10000 or 56,036 DermNet training views per epoch. Validation and test counts stay fixed. Newly trained runs may differ with library versions, hardware and random sampling. The replay command checks the original saved inputs only.
+
+```text
+experiment41_mohan_ham10000_split_seed42/ham10000_mohan_candidate_split_seed42.csv
+experiment45_mohan_dermnet23_source_split_seed42/dermnet23_mohan_source_split_seed42.csv
+experiment45_mohan_dermnet23_source_split_seed42/split_audit_seed42.json
+70_dermnet23_mohan_random_split_dinov2b_392/dermnet23_mohan_random_split_seed42.csv
+```

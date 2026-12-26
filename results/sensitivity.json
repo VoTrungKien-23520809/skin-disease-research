@@ -1,0 +1,37 @@
+{
+  "HAM10000": {
+    "lesion_groups": 1886,
+    "test_images_seen_lesion_train": 725,
+    "test_images_seen_lesion_validation_only": 50,
+    "NB80_only_correct": 45,
+    "NB69_only_correct": 19,
+    "mcnemar_exact_two_sided_image_level": 0.0015627893448280279,
+    "NB69_new_lesions": {
+      "images": 1228,
+      "correct": 1154,
+      "accuracy": 0.9397394136807817,
+      "macro_f1": 0.8285828785103487,
+      "mel_correct": 54,
+      "mel_total": 68
+    },
+    "NB80_new_lesions": {
+      "images": 1228,
+      "correct": 1159,
+      "accuracy": 0.9438110749185668,
+      "macro_f1": 0.8500318581207035,
+      "mel_correct": 52,
+      "mel_total": 68
+    }
+  },
+  "DermNet": {
+    "test_images_flagged": 405,
+    "test_images_exact": 382,
+    "NB70_linear_accuracy_unflagged": 0.7755215577190543,
+    "NB81_unflagged": {
+      "images": 3595,
+      "correct": 2884,
+      "accuracy": 0.8022253129346314,
+      "macro_f1": 0.7789690034628955
+    }
+  }
+}

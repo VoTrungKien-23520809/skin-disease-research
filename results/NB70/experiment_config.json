@@ -1,0 +1,73 @@
+{
+  "notebook": "70_dermnet23_mohan_random_split_dinov2b_392",
+  "run_mode": "full",
+  "split_protocol": "mohan_style_random_stratified_resplit_of_train_plus_test",
+  "source_manifest_sha256": "2bc80f6df85fce0c2c30c1bf157fcc47bcd944e56f460555c045013bfae870da",
+  "split_manifest_sha256": "fbf722401b7e41c8118f60c3845f5f223531d49153844fb15c25c2eaff2cc512",
+  "seed": 42,
+  "model": "facebook/dinov2-base",
+  "model_revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+  "image_size": 392,
+  "effective_batch": 32,
+  "max_epochs": 25,
+  "patience": 5,
+  "cfg": {
+    "base_lr": 4e-05,
+    "layer_decay": 0.85,
+    "head_lr": 0.0004,
+    "weight_decay": 0.05,
+    "warmup_epochs": 1.0,
+    "min_lr_ratio": 0.01,
+    "drop_path": 0.1,
+    "label_smoothing": 0.1,
+    "ema_decay": 0.999,
+    "clip_grad": 1.0,
+    "rrc_scale": [
+      0.35,
+      1.0
+    ],
+    "color_jitter": [
+      0.2,
+      0.2,
+      0.15,
+      0.02
+    ],
+    "aug_rot90": false,
+    "aug_vflip": false
+  },
+  "tta_choices": [
+    "none",
+    "hflip"
+  ],
+  "class_order": [
+    "Acne and Rosacea Photos",
+    "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+    "Atopic Dermatitis Photos",
+    "Bullous Disease Photos",
+    "Cellulitis Impetigo and other Bacterial Infections",
+    "Eczema Photos",
+    "Exanthems and Drug Eruptions",
+    "Hair Loss Photos Alopecia and other Hair Diseases",
+    "Herpes HPV and other STDs Photos",
+    "Light Diseases and Disorders of Pigmentation",
+    "Lupus and other Connective Tissue diseases",
+    "Melanoma Skin Cancer Nevi and Moles",
+    "Nail Fungus and other Nail Disease",
+    "Poison Ivy Photos and other Contact Dermatitis",
+    "Psoriasis pictures Lichen Planus and related diseases",
+    "Scabies Lyme Disease and other Infestations and Bites",
+    "Seborrheic Keratoses and other Benign Tumors",
+    "Systemic Disease",
+    "Tinea Ringworm Candidiasis and other Fungal Infections",
+    "Urticaria Hives",
+    "Vascular Tumors",
+    "Vasculitis Photos",
+    "Warts Molluscum and other Viral Infections"
+  ],
+  "counts": {
+    "test": 4000,
+    "train": 14009,
+    "validation": 1550
+  },
+  "selection": "validation accuracy, hoà thì macro-F1; so sánh cả trọng số thường và EMA mỗi epoch"
+}

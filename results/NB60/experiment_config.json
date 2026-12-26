@@ -1,0 +1,78 @@
+{
+  "protocol": "NB41_NB47_candidate_image_split",
+  "manifest_sha256": "27c5fedb24bcc8f0e7941fdc8ed641630ceaceda53b56162fd429eac18a54892",
+  "split_counts": {
+    "train": 7211,
+    "validation": 801,
+    "test": 2003
+  },
+  "run_mode": "full",
+  "model": "efficientnet_b2.ra_in1k_cbam",
+  "label_order": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "seed": 42,
+  "input_size": 260,
+  "resize": 292,
+  "batch_size": 32,
+  "workers": 2,
+  "angles": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "head_epochs": 3,
+  "stagnant_epochs": 7,
+  "ema_decay": 0.998,
+  "head_grid": [
+    [
+      "linear_svm",
+      0.01
+    ],
+    [
+      "linear_svm",
+      0.1
+    ],
+    [
+      "linear_svm",
+      1.0
+    ],
+    [
+      "rbf_svm",
+      1.0
+    ],
+    [
+      "rbf_svm",
+      10.0
+    ],
+    [
+      "logistic",
+      0.1
+    ],
+    [
+      "logistic",
+      1.0
+    ]
+  ],
+  "class_weights": "inverse_train_frequency",
+  "label_smoothing": 0.0,
+  "head_lr": 0.0003,
+  "finetune_lr": 5e-05,
+  "finetune_head_lr": 0.0005,
+  "gradient_clip": 1.0,
+  "weight_decay": 0.0001,
+  "unfreeze_last_blocks": 4,
+  "mixed_precision": "cuda_autocast_fp16",
+  "pretrained_source": "ImageNet-1K",
+  "selection_metric": "validation_macro_f1_then_accuracy",
+  "test_seen_in_prior_experiments": true,
+  "test_group_overlap_with_train": 725,
+  "pilot_batch_limit": null
+}

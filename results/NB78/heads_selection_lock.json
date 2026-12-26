@@ -1,0 +1,55 @@
+{
+  "selected_on": "validation",
+  "test_images_opened": false,
+  "features": "78_dermnet23_aug4x_b2_cbam checkpoint đã khóa, TTA hflip",
+  "finetuned_head_validation": {
+    "images": 1550,
+    "correct": 1121,
+    "accuracy": 0.7232258064516129,
+    "macro_precision": 0.7011997449592479,
+    "macro_recall": 0.6804052672753148,
+    "macro_f1": 0.6887381187972451,
+    "weighted_f1": 0.7221428056638671,
+    "balanced_accuracy": 0.6804052672753148,
+    "top3_accuracy": 0.8722580645161291
+  },
+  "per_family": {
+    "logistic": {
+      "setting": "C=1.0, cw=None",
+      "images": 1550,
+      "correct": 1122,
+      "accuracy": 0.7238709677419355,
+      "macro_precision": 0.6959121671231211,
+      "macro_recall": 0.6800008730216779,
+      "macro_f1": 0.6867419825937485,
+      "weighted_f1": 0.7229597573077863,
+      "balanced_accuracy": 0.6800008730216779,
+      "top3_accuracy": 0.8612903225806452
+    },
+    "linear_svm": {
+      "setting": "C=0.001, cw=None",
+      "images": 1550,
+      "correct": 1113,
+      "accuracy": 0.7180645161290322,
+      "macro_precision": 0.7034391280872252,
+      "macro_recall": 0.6649009716896511,
+      "macro_f1": 0.6795193002020569,
+      "weighted_f1": 0.7145594783153494,
+      "balanced_accuracy": 0.6649009716896511,
+      "top3_accuracy": 0.8458064516129032
+    },
+    "rbf_svm": {
+      "setting": "C=10.0, cw=None",
+      "images": 1550,
+      "correct": 1102,
+      "accuracy": 0.7109677419354838,
+      "macro_precision": 0.7124148775547733,
+      "macro_recall": 0.6579874728757639,
+      "macro_f1": 0.6769239982033826,
+      "weighted_f1": 0.7099655587905862,
+      "balanced_accuracy": 0.6579874728757639,
+      "top3_accuracy": 0.84
+    }
+  },
+  "best_family_by_validation": "logistic"
+}

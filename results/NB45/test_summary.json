@@ -1,0 +1,38 @@
+{
+  "status": "COMPLETE",
+  "dataset": "dermnet23_kaggle_source_split",
+  "evaluation_split": "test",
+  "checkpoint_sha256": "f3f8eb75526faa56ad1446a342e43747640225d2e3d9af9fd8eae4f7397d2d99",
+  "manifest_sha256": "2bc80f6df85fce0c2c30c1bf157fcc47bcd944e56f460555c045013bfae870da",
+  "checkpoint_selected_by": "validation_accuracy",
+  "predict_wall_seconds": 35.606197559000066,
+  "test_images_flagged": 566,
+  "metrics": {
+    "source": {
+      "images": 4002,
+      "accuracy": 0.7523738130934533,
+      "macro_precision": 0.7315576325232679,
+      "macro_recall": 0.7151569512073003,
+      "macro_f1": 0.7217319476709053,
+      "weighted_precision": 0.7521702010176813,
+      "weighted_recall": 0.7523738130934533,
+      "weighted_f1": 0.7511100751470258
+    },
+    "no_exact_match": {
+      "images": 3436,
+      "accuracy": 0.7514551804423748,
+      "macro_precision": 0.7296392499044535,
+      "macro_recall": 0.7244119911888321,
+      "macro_f1": 0.7231122835583974,
+      "weighted_precision": 0.75481112774765,
+      "weighted_recall": 0.7514551804423748,
+      "weighted_f1": 0.7512794159232627
+    }
+  },
+  "paper_table_v": {
+    "accuracy": 0.9623,
+    "f1_as_reported": 0.9454
+  },
+  "accuracy_difference_vs_paper_percentage_points": -20.992618690654673,
+  "paper_f1_averaging": "not specified in table V"
+}

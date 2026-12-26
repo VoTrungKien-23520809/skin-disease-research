@@ -1,0 +1,88 @@
+{
+  "status": "COMPLETE",
+  "checkpoint": "69_ham10000_dinov2b_448_llrd_ema_tta/mohan_448px_full_seed42/best_model.pt",
+  "checkpoint_sha256": "24abcbe35cf7436ab2cef243ed5f4b3510ff89bd51805f17a4db818769341b80",
+  "target_layer": "dinov2.encoder.layer[-1].norm1",
+  "gradcam_score": "predicted_class_logit",
+  "gradcam_dtype": "float32",
+  "sampling": "uniform without replacement, seed 42, test sorted by image_id",
+  "random_cases_correct": 9,
+  "random_cases": 10,
+  "lesion_mask": "Otsu ước lượng, không phải mặt nạ chuyên gia",
+  "all_test": {
+    "images": 2003,
+    "mask_valid": 1960,
+    "all": {
+      "images": 1960,
+      "heat_in_lesion_pct_mean": 18.850907514263696,
+      "lesion_area_pct_mean": 24.41594617558439,
+      "focus_ratio_median": 0.2830332311659619,
+      "pointing_game_peak_in_lesion": 0.21887755102040815
+    },
+    "correct": {
+      "images": 1828,
+      "heat_in_lesion_pct_mean": 17.49291514018795,
+      "lesion_area_pct_mean": 24.538281703545753,
+      "focus_ratio_median": 0.2411713519404478,
+      "pointing_game_peak_in_lesion": 0.20568927789934355
+    },
+    "incorrect": {
+      "images": 132,
+      "heat_in_lesion_pct_mean": 37.65704433100964,
+      "lesion_area_pct_mean": 22.72178447018012,
+      "focus_ratio_median": 1.3943813081123948,
+      "pointing_game_peak_in_lesion": 0.4015151515151515
+    },
+    "per_true_class": {
+      "akiec": {
+        "images": 61,
+        "heat_in_lesion_pct_mean": 22.59301731417725,
+        "lesion_area_pct_mean": 31.493887417928235,
+        "focus_ratio_median": 0.590024659705257,
+        "pointing_game_peak_in_lesion": 0.22950819672131148
+      },
+      "bcc": {
+        "images": 102,
+        "heat_in_lesion_pct_mean": 9.585554380340492,
+        "lesion_area_pct_mean": 20.368435460121546,
+        "focus_ratio_median": 0.12110294672891544,
+        "pointing_game_peak_in_lesion": 0.09803921568627451
+      },
+      "bkl": {
+        "images": 195,
+        "heat_in_lesion_pct_mean": 15.879901722697609,
+        "lesion_area_pct_mean": 26.4504073865123,
+        "focus_ratio_median": 0.17119421756343964,
+        "pointing_game_peak_in_lesion": 0.14358974358974358
+      },
+      "df": {
+        "images": 21,
+        "heat_in_lesion_pct_mean": 51.010974372426666,
+        "lesion_area_pct_mean": 32.18411667122206,
+        "focus_ratio_median": 1.5765340615173011,
+        "pointing_game_peak_in_lesion": 0.6190476190476191
+      },
+      "mel": {
+        "images": 235,
+        "heat_in_lesion_pct_mean": 52.80639857920679,
+        "lesion_area_pct_mean": 25.978288339937034,
+        "focus_ratio_median": 1.9453767136267466,
+        "pointing_game_peak_in_lesion": 0.7106382978723405
+      },
+      "nv": {
+        "images": 1318,
+        "heat_in_lesion_pct_mean": 13.083602688015338,
+        "lesion_area_pct_mean": 23.92794850744499,
+        "focus_ratio_median": 0.14485811863395467,
+        "pointing_game_peak_in_lesion": 0.1441578148710167
+      },
+      "vasc": {
+        "images": 28,
+        "heat_in_lesion_pct_mean": 27.513386369017617,
+        "lesion_area_pct_mean": 13.604184698432945,
+        "focus_ratio_median": 2.1446631049184885,
+        "pointing_game_peak_in_lesion": 0.25
+      }
+    }
+  }
+}

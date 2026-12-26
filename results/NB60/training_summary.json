@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETE",
+  "selection_split": "validation",
+  "best_epoch": 16,
+  "best_macro_f1": 0.8640952008409666,
+  "best_checkpoint_accuracy": 0.9051186017478152,
+  "epochs_run": 30,
+  "trained_from_imagenet": true,
+  "test_images_opened": false,
+  "run_mode": "full"
+}

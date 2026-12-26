@@ -1,0 +1,25 @@
+lop,train_goc,anh_tang_cuong_them,train_sau_tang_cuong,validation_giu_nguyen,test_giu_nguyen,he_so_train
+Acne and Rosacea Photos,825,2475,3300,91,236,4.0
+Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions,1029,3087,4116,114,294,4.0
+Atopic Dermatitis Photos,439,1317,1756,48,125,4.0
+Bullous Disease Photos,402,1206,1608,44,115,4.0
+Cellulitis Impetigo and other Bacterial Infections,258,774,1032,29,74,4.0
+Eczema Photos,1106,3318,4424,122,316,4.0
+Exanthems and Drug Eruptions,362,1086,1448,40,103,4.0
+Hair Loss Photos Alopecia and other Hair Diseases,214,642,856,24,61,4.0
+Herpes HPV and other STDs Photos,363,1089,1452,40,104,4.0
+Light Diseases and Disorders of Pigmentation,510,1530,2040,56,145,4.0
+Lupus and other Connective Tissue diseases,376,1128,1504,42,107,4.0
+Melanoma Skin Cancer Nevi and Moles,415,1245,1660,46,118,4.0
+Nail Fungus and other Nail Disease,932,2796,3728,103,266,4.0
+Poison Ivy Photos and other Contact Dermatitis,232,696,928,26,67,4.0
+Psoriasis pictures Lichen Planus and related diseases,1259,3777,5036,139,359,4.0
+Scabies Lyme Disease and other Infestations and Bites,386,1158,1544,43,110,4.0
+Seborrheic Keratoses and other Benign Tumors,1227,3681,4908,136,351,4.0
+Systemic Disease,543,1629,2172,60,155,4.0
+Tinea Ringworm Candidiasis and other Fungal Infections,1164,3492,4656,129,332,4.0
+Urticaria Hives,190,570,760,21,54,4.0
+Vascular Tumors,432,1296,1728,48,123,4.0
+Vasculitis Photos,373,1119,1492,41,107,4.0
+Warts Molluscum and other Viral Infections,972,2916,3888,108,278,4.0
+Tổng,14009,42027,56036,1550,4000,4.0

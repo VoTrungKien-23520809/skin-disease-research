@@ -1,0 +1,9 @@
+lop,train_goc,anh_tang_cuong_them,train_sau_tang_cuong,validation_giu_nguyen,test_giu_nguyen,he_so_train
+akiec,236,708,944,29,62,4.0
+bcc,367,1101,1468,41,106,4.0
+bkl,809,2427,3236,84,206,4.0
+df,86,258,344,7,22,4.0
+mel,791,2373,3164,83,239,4.0
+nv,4822,14466,19288,545,1338,4.0
+vasc,100,300,400,12,30,4.0
+Tổng,7211,21633,28844,801,2003,4.0

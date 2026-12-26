@@ -1,0 +1,73 @@
+{
+  "selection_split": "validation",
+  "test_images_opened_at_lock": false,
+  "backbone_checkpoint": "selected_ema.pt",
+  "epoch": 16,
+  "per_family": {
+    "linear_svm": {
+      "head": "linear_svm",
+      "c": 0.01,
+      "seconds": 4.061559342000692,
+      "converged": true,
+      "images": 801,
+      "correct": 716,
+      "accuracy": 0.8938826466916354,
+      "macro_precision": 0.836214254747117,
+      "macro_recall": 0.8603601749815495,
+      "macro_f1": 0.8474326707045722,
+      "melanoma_precision": 0.7160493827160493,
+      "melanoma_recall": 0.6987951807228916,
+      "melanoma_tp": 58,
+      "melanoma_support": 83
+    },
+    "rbf_svm": {
+      "head": "rbf_svm",
+      "c": 1.0,
+      "seconds": 8.033778373001041,
+      "converged": true,
+      "images": 801,
+      "correct": 724,
+      "accuracy": 0.9038701622971286,
+      "macro_precision": 0.8843214584022082,
+      "macro_recall": 0.8296125215763686,
+      "macro_f1": 0.8552287327849258,
+      "melanoma_precision": 0.7808219178082192,
+      "melanoma_recall": 0.6867469879518072,
+      "melanoma_tp": 57,
+      "melanoma_support": 83
+    },
+    "logistic": {
+      "head": "logistic",
+      "c": 1.0,
+      "seconds": 1.8233403230005933,
+      "converged": true,
+      "images": 801,
+      "correct": 718,
+      "accuracy": 0.8963795255930087,
+      "macro_precision": 0.8302697964317585,
+      "macro_recall": 0.8699255481477353,
+      "macro_f1": 0.8490640260192688,
+      "melanoma_precision": 0.7261904761904762,
+      "melanoma_recall": 0.7349397590361446,
+      "melanoma_tp": 61,
+      "melanoma_support": 83
+    }
+  },
+  "original_head": {
+    "head": "b2_cbam_original",
+    "c": null,
+    "seconds": 0.0,
+    "converged": true,
+    "images": 801,
+    "correct": 725,
+    "accuracy": 0.9051186017478152,
+    "macro_precision": 0.8688686694569049,
+    "macro_recall": 0.8598594289953382,
+    "macro_f1": 0.8640952008409666,
+    "melanoma_precision": 0.7564102564102564,
+    "melanoma_recall": 0.7108433734939759,
+    "melanoma_tp": 59,
+    "melanoma_support": 83
+  },
+  "best_svm_by_macro_f1": "rbf_svm"
+}

@@ -1,0 +1,61 @@
+{
+  "notebook": "74_ham10000_aug4x_b2_cbam_from_nb60",
+  "run_mode": "full",
+  "split": "mohan",
+  "split_protocol": "mohan_candidate_image_split_nb41",
+  "manifest_sha256": "27c5fedb24bcc8f0e7941fdc8ed641630ceaceda53b56162fd429eac18a54892",
+  "seed": 42,
+  "model": "facebook/dinov2-base",
+  "model_revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+  "image_size": 260,
+  "effective_batch": 32,
+  "max_epochs": 15,
+  "patience": 5,
+  "cfg": {
+    "base_lr": 0.0001,
+    "layer_decay": 0.8,
+    "head_lr": 0.0003,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 0.5,
+    "min_lr_ratio": 0.01,
+    "label_smoothing": 0.0,
+    "class_weights": true,
+    "ema_decay": 0.999,
+    "clip_grad": 1.0,
+    "dropout": 0.3,
+    "rrc_scale": [
+      0.75,
+      1.0
+    ],
+    "color_jitter": [
+      0.2,
+      0.2,
+      0.2,
+      0.0
+    ],
+    "aug_rot90": true,
+    "aug_vflip": false,
+    "cbam_reduction": 16,
+    "cbam_kernel": 7
+  },
+  "tta_choices": [
+    "none",
+    "hflip",
+    "dihedral8"
+  ],
+  "class_order": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "counts": {
+    "test": 2003,
+    "train": 7211,
+    "validation": 801
+  },
+  "selection": "validation accuracy, hoà thì macro-F1; so sánh cả trọng số thường và EMA mỗi epoch"
+}

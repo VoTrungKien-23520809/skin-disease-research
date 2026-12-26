@@ -1,0 +1,39 @@
+{
+  "written_at": "2026-12-20T17:40Z (UTC), truoc khi tinh bat ky quy tac nao tren validation",
+  "model": "NB69 DINOv2-Base 448px, dau tuyen tinh, TTA hflip (giu nguyen, khong train lai)",
+  "data_for_selection": "801 anh validation HAM10000 (validation_proba_hflip.npy). Test KHONG dung de chon.",
+  "unchanged": "Muc 'chua chac chan' (diem Top-1 < 0.5) giu nguyen va uu tien cao nhat; nhan Top-1, Top-3, Accuracy, macro-F1 khong doi.",
+  "definitions": {
+    "positive": "anh co nhan that mel",
+    "alert": "muc khuyen nghi khac 'tham khao' (gom 'chua chac chan, nen di kham' va 'nen di kham som'), vi ca hai deu khuyen di kham",
+    "missed_mel": "anh mel bi xep muc 'tham khao'",
+    "benign": "nv, bkl, df, vasc",
+    "benign_alert_rate": "ty le anh lanh tinh bi canh bao (FPR cua co che canh bao)"
+  },
+  "candidates": {
+    "A": "quy tac hien tai: Top-1>=0.5 va trong Top-3 co mel/bcc/akiec voi p>=0.15",
+    "B": "nhu A, nguong rieng cho mel trong Top-3: t_mel in grid; bcc/akiec giu 0.15",
+    "C": "mel o moi thu hang: p(mel)>=t_mel; bcc/akiec giu quy tac Top-3 0.15",
+    "D": "nguong rieng tung lop o moi thu hang: p(mel)>=t_mel or p(bcc)>=t_bcc or p(akiec)>=t_akiec",
+    "E": "tong xac suat ac tinh p(mel)+p(bcc)+p(akiec) >= t"
+  },
+  "grid": [
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.07,
+    0.1,
+    0.12,
+    0.15
+  ],
+  "selection_criterion": [
+    "1. Rang buoc: benign_alert_rate tren validation <= benign_alert_rate cua A + 5 diem phan tram",
+    "2. Rang buoc: so anh bcc/akiec bi xep 'tham khao' khong tang so voi A",
+    "3. Trong cac quy tac thoa rang buoc, chon quy tac it missed_mel nhat",
+    "4. Hoa: chon benign_alert_rate thap hon; hoa tiep: quy tac it tham so hon (A<B=C<E<D), roi nguong lon hon"
+  ],
+  "keep_old_rule_if": "khong quy tac nao giam missed_mel tren validation so voi A",
+  "stability": "bootstrap 2000 lan theo ma ton thuong tren validation cho missed_mel va benign_alert_rate cua quy tac duoc chon",
+  "test_evaluation": "chi chay sau khi ghi selected_rule.json; danh gia mot lan tren 2003 anh test (tap da duoc khao sat truoc do, khong phai du lieu doc lap)"
+}

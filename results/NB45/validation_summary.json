@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETE",
+  "dataset": "dermnet23_kaggle_source_split",
+  "mode": "full",
+  "evaluation_split": "validation",
+  "test_images_opened": false,
+  "validation_images": 1556,
+  "best_step": 1320,
+  "trainable_parameters": 86615831,
+  "training_metrics": {
+    "train_runtime": 4025.1333,
+    "train_samples_per_second": 41.741,
+    "train_steps_per_second": 0.328,
+    "total_flos": 1.7166826337959674e+19,
+    "train_loss": 0.9926098390059037,
+    "epoch": 12.0
+  },
+  "validation_metrics": {
+    "validation_loss": 0.9900892376899719,
+    "validation_accuracy": 0.7455012853470437,
+    "validation_macro_precision": 0.7275085610574478,
+    "validation_macro_recall": 0.7173662897625632,
+    "validation_macro_f1": 0.7195388791561406,
+    "validation_runtime": 18.7179,
+    "validation_samples_per_second": 83.129,
+    "validation_steps_per_second": 10.418
+  },
+  "best_checkpoint_sha256": "f3f8eb75526faa56ad1446a342e43747640225d2e3d9af9fd8eae4f7397d2d99"
+}
