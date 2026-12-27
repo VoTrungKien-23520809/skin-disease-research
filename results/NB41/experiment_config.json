@@ -1,0 +1,40 @@
+{
+  "dataset": "ham10000",
+  "run_mode": "full",
+  "seed": 42,
+  "model": "facebook/dinov2-base",
+  "model_revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+  "train_entire_backbone": true,
+  "source_notebook_commit": "4487777db3fa04e65738743662ffcc4c6fcbd46d",
+  "manifest_sha256": "27c5fedb24bcc8f0e7941fdc8ed641630ceaceda53b56162fd429eac18a54892",
+  "class_order": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "sample_counts": {
+    "train": 7211,
+    "validation": 801
+  },
+  "split_protocol": "mohan_candidate_split",
+  "test_metrics": true,
+  "image_size": 256,
+  "batch_size": 8,
+  "effective_batch": 128,
+  "epochs": 12,
+  "pilot_optimizer_steps": null,
+  "learning_rate": 5e-05,
+  "optimizer": "adamw_torch",
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.1,
+  "scheduler": "linear",
+  "selection_metric": "validation_accuracy",
+  "mixed_precision": "fp16",
+  "selection_split": "validation",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6"
+}

@@ -139,6 +139,19 @@ def summary():
     return pd.DataFrame(rows)
 
 
+def check_split_comparison():
+    """NB41 (image split) and NB44 (lesion split) agree with their confusion matrices."""
+    image = load(RESULTS / "NB41/test_summary.json")
+    lesion = load(RESULTS / "NB44/test_summary.json")
+    scores = {k: image["test_metrics"][f"test_{k}"] for k in METRICS}
+    check_matrix(RESULTS / "NB41/test_confusion_matrix.csv", scores, image["test_images"])
+    check_matrix(
+        RESULTS / "NB44/test_confusion_matrix.csv",
+        lesion["models"]["dinov2_base"],
+        lesion["test_images"],
+    )
+
+
 def check_gate():
     """Aggregate files of the input gate agree with each other."""
     report = load(RESULTS / "input_gate/gate_report.json")
@@ -235,8 +248,9 @@ if __name__ == "__main__":
     assert [alerts[k]["mel_reference"] for k in ("old_A", "new")] == [23, 14]
     assert [alerts[k]["benign_alert"] for k in ("old_A", "new")] == [100, 138]
     check_gate()
+    check_split_comparison()
     print(
-        f"Verified {len(expected)} classification rows, augmentation counts, NB82 alert counts and input gate rates."
+        f"Verified {len(expected)} classification rows, augmentation counts, NB82 alert counts, input gate rates and the NB41/NB44 split comparison."
     )
     if args.replay:
         replay()

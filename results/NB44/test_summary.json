@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETE",
+  "test_images": 1503,
+  "test_distinct_lesions": 1121,
+  "manifest_sha256": "a872f2ee06492b43c056565044d534fb4be0adfdf1000faa6a80fe8b1450e2d3",
+  "checkpoint_sha256": "b9b545c6851c7c95f8c5bc7789112df11381b5dba9afd3827749d6361e62b646",
+  "checkpoint_training_step": 605,
+  "model_selection": "Notebook 39 validation accuracy",
+  "models": {
+    "dinov2_base": {
+      "accuracy": 0.8629407850964738,
+      "macro_f1": 0.7800035349913378,
+      "macro_precision": 0.8075799315253758,
+      "macro_recall": 0.7611446232957099,
+      "mel_recall": 0.5748502994011976,
+      "mel_precision": 0.6666666666666666
+    },
+    "b2_cbam_no_smoothing": {
+      "accuracy": 0.8383233532934131,
+      "macro_f1": 0.7061336706538659,
+      "macro_precision": 0.6991522168814825,
+      "macro_recall": 0.7229623903060277,
+      "mel_recall": 0.5568862275449101,
+      "mel_precision": 0.6
+    }
+  },
+  "dinov2_only_correct": 120,
+  "b2_only_correct": 83,
+  "dinov2_test_runtime_seconds": 19.1074
+}

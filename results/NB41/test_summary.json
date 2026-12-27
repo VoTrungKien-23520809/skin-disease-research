@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETE",
+  "test_images": 2003,
+  "test_correct": 1829,
+  "test_metrics": {
+    "test_loss": 0.27214112877845764,
+    "test_accuracy": 0.9131303045431852,
+    "test_macro_precision": 0.8934839822872801,
+    "test_macro_recall": 0.8641182724277714,
+    "test_macro_f1": 0.8777783515174392,
+    "test_runtime": 23.9387,
+    "test_samples_per_second": 83.672,
+    "test_steps_per_second": 10.485
+  },
+  "test_images_opened": true,
+  "checkpoint_sha256": "279c333f62203c9ebd6e561b07e9a1438232a683caa8de525137a2b0550d5571",
+  "manifest_sha256": "27c5fedb24bcc8f0e7941fdc8ed641630ceaceda53b56162fd429eac18a54892",
+  "selection_split": "validation",
+  "split_protocol": "mohan_candidate_split",
+  "reference_paper_test_accuracy": 0.9745381927109336,
+  "by_group_exposure": {
+    "seen_in_train": {
+      "images": 725,
+      "accuracy": 0.896551724137931
+    },
+    "seen_only_in_validation": {
+      "images": 50,
+      "accuracy": 0.8
+    },
+    "new_to_train_and_validation": {
+      "images": 1228,
+      "accuracy": 0.9275244299674267
+    }
+  }
+}

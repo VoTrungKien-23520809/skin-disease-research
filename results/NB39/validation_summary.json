@@ -1,0 +1,28 @@
+{
+  "status": "COMPLETE",
+  "dataset": "ham10000",
+  "mode": "full",
+  "evaluation_split": "validation",
+  "test_images_opened": false,
+  "validation_images": 1504,
+  "best_step": 605,
+  "trainable_parameters": 86591239,
+  "training_metrics": {
+    "train_runtime": 2354.9223,
+    "train_samples_per_second": 35.711,
+    "train_steps_per_second": 0.28,
+    "total_flos": 8.59016940938802e+18,
+    "train_loss": 0.34366879535443856,
+    "epoch": 12.0
+  },
+  "validation_metrics": {
+    "validation_loss": 0.5069153308868408,
+    "validation_accuracy": 0.875,
+    "validation_macro_precision": 0.8144694585424253,
+    "validation_macro_recall": 0.7298428488783365,
+    "validation_macro_f1": 0.7511774134656587,
+    "validation_runtime": 22.9352,
+    "validation_samples_per_second": 65.576,
+    "validation_steps_per_second": 8.197
+  }
+}

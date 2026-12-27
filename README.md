@@ -29,6 +29,7 @@ The image-level splits approximate a protocol studied by Mohan et al. We cannot 
 | DermNet · random split, seed 42 | 14,009 | 1,550 | 4,000 |
 
 - **HAM10000 overlap.** The 2,003 test images represent 1,886 lesions. For 725 images the same lesion appears in training, and another 50 share a lesion with validation only. On the remaining 1,228 images, macro-F1 was 82.86% for NB69 and 85.00% for NB80. NB69 correctly classified 54 of 68 melanoma images in this subset, compared with 52 for NB80. The gain in overall macro-F1 did not translate into more correct melanoma predictions here.
+- **Split comparison.** A supplementary experiment trained DINOv2-Base at 256 px twice with the same settings. On the image-level split, NB41 scored 91.31% accuracy, 87.78% macro-F1 and 74.48% melanoma recall on 2,003 images. On a lesion-level split with no lesion shared between partitions (7,008 / 1,504 / 1,503 images), the NB39 checkpoint tested in NB44 scored 86.29%, 78.00% and 57.49% on 1,503 images. The two test sets share 296 images and each configuration was trained once, so the 5.02-point gap does not isolate the effect of repeated lesions. The main configurations and ensembles were not retrained on the lesion-level split.
 - **DermNet overlap.** The audit flagged 405 test images by exact or perceptual hash. NB81 scored 80.22% accuracy on the other 3,595 images. This is a sensitivity analysis on a subset. NB45 uses the separate source partition with 4,002 test images and should be compared separately.
 - **Alert policy.** [NB82](results/NB82/test_before_after.json) changed the melanoma threshold among the top three classes from 0.15 to 0.07 for NB69. It left classification scores unchanged. Melanoma images in the lowest alert category fell from 23 to 14, while alerts on benign images rose from 100 to 138 out of 1,596. Among the 68 melanoma images with unseen lesions, 9 remained in the lowest category under both rules. See the [decision criteria](results/NB82/protocol_locked_before_sweep.json) and [validation sweep](results/NB82/validation_sweep.csv).
 
@@ -60,7 +61,7 @@ uv sync --locked
 uv run --locked python scripts/verify.py
 ```
 
-The verifier recomputes 20 classification rows from confusion matrices, compares them with the recorded metrics, and checks four-view augmentation totals, alert counts and input gate rates.
+The verifier recomputes 20 classification rows from confusion matrices, compares them with the recorded metrics, and checks four-view augmentation totals, alert counts, input gate rates and the NB41/NB44 split comparison.
 
 ### Replay evaluation with authorized inputs
 
@@ -74,10 +75,13 @@ The replay verifies all 49 files against [input_hashes.json](input_hashes.json),
 
 ## Experiment index
 
-The 12 Colab notebooks retain their original Vietnamese explanations and experiment numbers. NB80–82 are Python analyses. Only the full runs relevant to the thesis are archived here. Notebook outputs, exploratory pilots, raw images, checkpoints and per-image predictions are excluded from Git.
+The 15 Colab notebooks retain their original Vietnamese explanations and experiment numbers. NB80–82 are Python analyses. Only the full runs relevant to the thesis are archived here. Notebook outputs, exploratory pilots, raw images, checkpoints and per-image predictions are excluded from Git.
 
 | ID | Question or configuration | Evidence |
 | --- | --- | --- |
+| [39](notebooks/39_mohan_dinov2_base_dermnet23_ham10000_colab.ipynb) | HAM10000 lesion-level split, DINOv2-Base at 256 px (training) | [Validation summary](results/NB39/validation_summary.json) |
+| [41](notebooks/41_mohan_ham10000_candidate_split_colab.ipynb) | HAM10000 image-level split, DINOv2-Base at 256 px | [Metrics and split audit](results/NB41/) |
+| [44](notebooks/44_ham10000_notebook39_dinov2_base_locked_test_colab.ipynb) | Test the NB39 checkpoint on the lesion-level split | [Test metrics](results/NB44/) |
 | [45](notebooks/45_mohan_dermnet23_source_split_colab.ipynb) | DermNet source partition, DINOv2-Base at 256 px | [Source baseline](results/NB45/) |
 | [60](notebooks/60_ham10000_mohan_candidate_b2_cbam_svm_colab.ipynb) | HAM10000 EfficientNet-B2 + CBAM with external classifiers | [Head comparison](results/NB60/test_comparison.csv) |
 | [69](notebooks/69_ham10000_dinov2b_448_llrd_ema_tta_colab.ipynb) | HAM10000 DINOv2-Base at 448 px, layer-wise learning rates, EMA and test-time augmentation | [Selected model](results/NB69/) |
@@ -102,13 +106,14 @@ The 12 Colab notebooks retain their original Vietnamese explanations and experim
 ## Retrain in Google Colab
 
 1. Use a GPU runtime and a fresh `MyDrive/KLTN_Skin_Disease/` directory. The notebooks install their own training dependencies and fetch [HAM10000](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000) and [DermNet](https://www.kaggle.com/datasets/shubhamgoel27/dermnet) through KaggleHub. Ensure dataset access and follow the source terms. Keep credentials in Colab Secrets.
-2. Copy the split files listed below from the private `inputs/` folder into the Drive project directory, preserving the relative paths. Keep cached prediction folders separate from fresh training outputs. NB60 now reads the same hash-checked split CSV from Drive instead of embedding it.
+2. Copy the split files listed below from the private `inputs/` folder into the Drive project directory, preserving the relative paths. The lesion-level manifest `ham10000_fixed_split_manifest.csv` is not in the v2 archive and is available from the author. Keep cached prediction folders separate from fresh training outputs. NB60 now reads the same hash-checked split CSV from Drive instead of embedding it.
 3. Review the settings cell before running all cells. NB45 and NB60 default to `full`. The other notebooks default to `pilot`. Use `RUN_MODE = "full"` for the reported protocols and `SPLIT = "mohan"` where supported. Keep seed 42 for the partition even when training with seed 43. Check the final cell for runtime disconnection.
-4. Run **60 → 74**, **69 → 71 and 76**, and **70 → 72** in dependency order. NB74 needs `selected_ema.pt` from NB60. Keep each full output directory, including the checkpoint and selection files, for the dependent notebooks. NB73 and NB77 train independently. NB78 and NB79 use the fixed NB70 partition. NB45 is a separate baseline.
+4. Run **60 → 74**, **69 → 71 and 76**, and **70 → 72** in dependency order. NB74 needs `selected_ema.pt` from NB60. Keep each full output directory, including the checkpoint and selection files, for the dependent notebooks. NB73 and NB77 train independently. NB78 and NB79 use the fixed NB70 partition. NB45 is a separate baseline. NB41 trains independently. For the lesion-level run, set `DATASET = "ham10000"` in NB39, then run **39 → 44**. NB44 also compares against saved predictions from an earlier EfficientNet-B2 run that is not archived here.
 5. In NB73, NB74 and NB78, four views per training image yield 28,844 HAM10000 or 56,036 DermNet training views per epoch. Validation and test counts stay fixed. Newly trained runs may differ with library versions, hardware and random sampling. The replay command checks the original saved inputs only.
 
 ```text
 experiment41_mohan_ham10000_split_seed42/ham10000_mohan_candidate_split_seed42.csv
+data_split_ham10000/ham10000_fixed_split_manifest.csv
 experiment45_mohan_dermnet23_source_split_seed42/dermnet23_mohan_source_split_seed42.csv
 experiment45_mohan_dermnet23_source_split_seed42/split_audit_seed42.json
 70_dermnet23_mohan_random_split_dinov2b_392/dermnet23_mohan_random_split_seed42.csv

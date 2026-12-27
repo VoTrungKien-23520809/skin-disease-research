@@ -1,0 +1,103 @@
+{
+  "protocol": "candidate_sklearn_image_split",
+  "seed": 42,
+  "source_manifest_sha256": "ded96dbdb12c603851f7669e116f5d8921a4a49e0fa60adacefab421af6634d6",
+  "manifest_sha256": "27c5fedb24bcc8f0e7941fdc8ed641630ceaceda53b56162fd429eac18a54892",
+  "scikit_learn": "1.9.0",
+  "reference": "https://arxiv.org/html/2407.14757v1/conf_dino_ham.png",
+  "test_allocation": "Sort by image_id; unstratified train_test_split(test_size=0.2, random_state=42).",
+  "validation_allocation": "train_test_split(test_size=801, random_state=42) on the returned train partition; a reconstruction assumption.",
+  "counts": {
+    "train": 7211,
+    "validation": 801,
+    "test": 2003
+  },
+  "class_counts": {
+    "test": {
+      "akiec": 62,
+      "bcc": 106,
+      "bkl": 206,
+      "df": 22,
+      "mel": 239,
+      "nv": 1338,
+      "vasc": 30
+    },
+    "train": {
+      "akiec": 236,
+      "bcc": 367,
+      "bkl": 809,
+      "df": 86,
+      "mel": 791,
+      "nv": 4822,
+      "vasc": 100
+    },
+    "validation": {
+      "akiec": 29,
+      "bcc": 41,
+      "bkl": 84,
+      "df": 7,
+      "mel": 83,
+      "nv": 545,
+      "vasc": 12
+    }
+  },
+  "shared_test_image_ids_with_notebook40": 390,
+  "notebook41_test_ids_in_notebook40_train": 1445,
+  "overlap": {
+    "train_to_validation": {
+      "lesion_id": {
+        "shared_values": 285,
+        "affected_images_in_second_split": 290
+      },
+      "split_group_id": {
+        "shared_values": 285,
+        "affected_images_in_second_split": 290
+      },
+      "sha256": {
+        "shared_values": 1,
+        "affected_images_in_second_split": 1
+      },
+      "phash": {
+        "shared_values": 3,
+        "affected_images_in_second_split": 3
+      }
+    },
+    "train_to_test": {
+      "lesion_id": {
+        "shared_values": 663,
+        "affected_images_in_second_split": 725
+      },
+      "split_group_id": {
+        "shared_values": 663,
+        "affected_images_in_second_split": 725
+      },
+      "sha256": {
+        "shared_values": 1,
+        "affected_images_in_second_split": 1
+      },
+      "phash": {
+        "shared_values": 6,
+        "affected_images_in_second_split": 6
+      }
+    },
+    "validation_to_test": {
+      "lesion_id": {
+        "shared_values": 92,
+        "affected_images_in_second_split": 97
+      },
+      "split_group_id": {
+        "shared_values": 92,
+        "affected_images_in_second_split": 97
+      },
+      "sha256": {
+        "shared_values": 0,
+        "affected_images_in_second_split": 0
+      },
+      "phash": {
+        "shared_values": 0,
+        "affected_images_in_second_split": 0
+      }
+    }
+  },
+  "test_groups_absent_from_train_and_validation_images": 1228
+}
